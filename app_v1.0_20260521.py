@@ -4,7 +4,7 @@ import numpy as np
 import os
 
 st.set_page_config(page_title="PAMSI — Private Peptide Atlas", layout="wide")
-st.title("🧬 PAMSI — Peptide Atlas for Mass Spectrometry Imaging")
+st.title("PAMSI — Peptide Atlas for Mass Spectrometry Imaging")
 st.caption("MALDI Imaging Mass Spectrometry • Extracellular Matrix Proteome • Private Access")
 
 # ================== PASSWORD PROTECTION ==================
@@ -13,7 +13,7 @@ if "password_correct" not in st.session_state:
 
 def check_password():
     password = st.text_input("Enter Collaborator Password", type="password")
-    if password == "PAMSI2026_Collab":   # ← CHANGE THIS TO YOUR OWN SECRET
+    if password == "angel2026":   # ← CHANGE THIS TO YOUR OWN SECRET
         st.session_state.password_correct = True
         st.rerun()
     elif password:
@@ -26,9 +26,11 @@ if not st.session_state.password_correct:
 # ================== LOAD DATA (your exact file names) ==================
 @st.cache_data
 def load_data():
-    cochlea_path = os.path.join("data", "MouseCochlea_2025.csv")
-    tibia_path = os.path.join("data", "MouseTibia_2026.csv")
-   
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+
+    cochlea_path = os.path.join(base_dir, "data", "MouseCochlea_2025_v1.0_20260521.csv")
+    tibia_path = os.path.join(base_dir, "data", "MouseTibia_2026_v1.0_20260521.csv")
+    
     df_c = pd.read_csv(cochlea_path)
     df_t = pd.read_csv(tibia_path)
    
@@ -40,7 +42,7 @@ def load_data():
 df = load_data()
 
 # ================== SIDEBAR FILTERS ==================
-st.sidebar.header("🔎 PAMSI Search Controls")
+st.sidebar.header("PAMSI Search Controls")
 
 # Flexible mass list input
 st.sidebar.subheader("Target Calculated Peptide Mass + H values")
@@ -72,7 +74,7 @@ experiments = st.sidebar.multiselect(
 protein_filter = st.sidebar.text_input("Filter by Protein / Gene ID")
 
 # ================== SEARCH BUTTON (in sidebar) ==================
-if st.sidebar.button("🔍 Search", type="primary", use_container_width=True):
+if st.sidebar.button("Search", type="primary", use_container_width=True):
     with st.spinner("Searching PAMSI database..."):
         # Parse mass list
         if mass_input.strip():
@@ -164,6 +166,6 @@ if st.sidebar.button("🔍 Search", type="primary", use_container_width=True):
                  #   mime="text/csv"
                 #)
 else:
-    st.info("Adjust parameters on the left and click **🔍 Search** in the sidebar to run the query and see graphs.")
+    st.info("Adjust parameters on the left and click **Search** in the sidebar to run the query and see graphs.")
 
 st.caption("✅ Private mode • GitHub version-controlled • PAMSI collaboration platform • Author Charu Kapil and Peggi Angel • 2026 ")
