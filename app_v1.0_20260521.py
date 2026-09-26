@@ -46,7 +46,7 @@ st.sidebar.header("🔎 PAMSI Search Controls")
 st.sidebar.subheader("Target Calculated Peptide Mass + H values")
 mass_input = st.sidebar.text_area(
     "Enter mass (comma-separated or one per line)",
-    value="179.560, 1154.590, 1095.520, 970.50",
+    value="Add m/z here in comma-separated or one per line", #"179.560, 1154.590, 1095.520, 970.50",
     height=120,
     help="You can paste a list with commas or one mass per line"
 )
