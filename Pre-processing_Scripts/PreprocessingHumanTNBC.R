@@ -168,8 +168,8 @@ for (input_folder in subfolders) {
     data$Retention <- as.numeric(data$Retention) / 60
     
     # Add monoisotopic M+H
-    #data$"Calculated.Peptide.M+H" <- as.numeric(data$Calculated.Peptide.Mass) + 1.00784 #Added column for M+H mono-isotopic mass
-    data$"Calibrated.Observed.M+H" <- as.numeric(data$Calibrated.Observed.Mass) + 1.00784 #Added column for M+H mono-isotopic mass
+    #data$"Calculated.Peptide.M+H" <- as.numeric(data$Calculated.Peptide.Mass) + 1.00727646688 #Added column for M+H mono-isotopic mass
+    data$"Calibrated.Observed.M+H" <- as.numeric(data$Calibrated.Observed.Mass) + 1.00727646688 #Added column for M+H mono-isotopic mass
     head(data)
     
     #REMOVING DECOYS, CONTAMS, KEEPING PROTEOTYPIC only
