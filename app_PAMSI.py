@@ -35,12 +35,12 @@ st.set_page_config(
 # ========================= ADDED GOOGLE ANALYTICS ================================
 st.components.v1.html(
     """
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TWSSHL3T64"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-H8XZVSL1GL"></script>
     <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-TWSSHL3T64');
+    gtag('config', 'G-H8XZVSL1GL');
     </script>
     """,
     height=0,
@@ -439,9 +439,16 @@ if "filtered" in st.session_state:
                     ),
                     title_font=dict(size=16, color="black"),
                 )
+                # ---- Fragment table first ----
+                with st.expander("Fragment ion table", expanded=True):
+                    st.dataframe(
+                        frags[["Ion_Label", "Ion_mz", "Ion_Intensity"]].sort_values("Ion_mz"),
+                        use_container_width=True,
+                        hide_index=True,
+                    )
+                    # ---- Spectrum below the table ----
                 st.plotly_chart(fig, use_container_width=True)
-
-                # ---- Zoom / pan help (BEFORE fragment ion table) ----
+                
                 st.markdown("#### Spectrum viewer — zoom & pan")
                 st.markdown(
                     """
@@ -453,13 +460,6 @@ if "filtered" in st.session_state:
 Ion labels (b/y) are angled to reduce overlap.
                     """
                 )
-
-                with st.expander("Fragment ion table"):
-                    st.dataframe(
-                        frags[["Ion_Label", "Ion_mz", "Ion_Intensity"]].sort_values("Ion_mz"),
-                        use_container_width=True,
-                        hide_index=True,
-                    )
 else:
     st.info(
         "Adjust parameters on the left and click **🔍 Search** to query the PAMSI database "
