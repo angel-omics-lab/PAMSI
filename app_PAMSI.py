@@ -47,14 +47,28 @@ st.components.v1.html(
 )
 
 # ================== HEADER ==================
+import base64
+
+HOME_URL = "https://angel-omics-lab.github.io/PAMSI/"
 LOGO = Path("assets/PAMSIlogotransparent2.png")
-# Wider logo column so logo matches title visual weight
+
+def _logo_b64(path: Path) -> str:
+    with open(path, "rb") as f:
+        return base64.b64encode(f.read()).decode()
+
 col_logo, col_title = st.columns([2.2, 5])
 with col_logo:
     if LOGO.exists():
-        st.image(str(LOGO), width=320)  # was 140 — ~title height
+        b64 = _logo_b64(LOGO)
+        st.markdown(
+            f'<a href="{HOME_URL}" target="_blank" rel="noopener" title="PAMSI Atlas Home">'
+            f'<img src="data:image/png;base64,{b64}" width="320" '
+            f'style="cursor:pointer; display:block;" alt="PAMSI — go to home page" />'
+            f"</a>",
+            unsafe_allow_html=True,
+        )
     else:
-        st.markdown("### 🧬 PAMSI")
+        st.markdown(f"### [🧬 PAMSI]({HOME_URL})")
 with col_title:
     st.markdown(
         '<h1 style="margin-bottom:0.15rem; font-size:2.1rem; line-height:1.2;">'
@@ -66,7 +80,6 @@ with col_title:
         "MALDI Imaging Mass Spectrometry • Extracellular Matrix Proteome • "
         "Human + Mouse datasets • Private Access"
     )
-
 # ================== PASSWORD PROTECTION ==================
 if "password_correct" not in st.session_state:
     st.session_state.password_correct = False
